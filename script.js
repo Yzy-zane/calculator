@@ -9,6 +9,7 @@ class Calculator {
         this.currentOperand = '0';
         this.previousOperand = '';
         this.operation = undefined;
+        this.updateDisplay();
     }
 
     delete() {
@@ -18,6 +19,7 @@ class Calculator {
         } else {
             this.currentOperand = this.currentOperand.slice(0, -1);
         }
+        this.updateDisplay();
     }
 
     appendNumber(number) {
@@ -27,6 +29,7 @@ class Calculator {
         } else {
             this.currentOperand += number;
         }
+        this.updateDisplay();
     }
 
     chooseOperation(operation) {
@@ -37,6 +40,7 @@ class Calculator {
         this.operation = operation;
         this.previousOperand = this.currentOperand + ' ' + operation;
         this.currentOperand = '0';
+        this.updateDisplay();
     }
 
     compute() {
@@ -60,7 +64,6 @@ class Calculator {
                 if (current === 0) {
                     alert('不能除以零！');
                     this.clear();
-                    this.updateDisplay();
                     return;
                 }
                 computation = prev / current;
@@ -75,6 +78,7 @@ class Calculator {
         this.currentOperand = this.roundResult(computation).toString();
         this.operation = undefined;
         this.previousOperand = '';
+        this.updateDisplay();
     }
 
     roundResult(number) {
